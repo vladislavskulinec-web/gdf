@@ -1,6 +1,1 @@
-{
- "parent": "minecraft:item/handheld",
- "textures": {
-  "layer0": "hunter:item/rift_core"
- }
-}
+{"parent": "minecraft:item/handheld", "textures": {"layer0": "hunter:item/rift_core"}}

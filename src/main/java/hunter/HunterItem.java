@@ -3,9 +3,11 @@ package hunter;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.LadderBlock;
 import net.minecraft.block.entity.ChestBlockEntity;
-import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.particle.ParticleTypes;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.entity.SpawnReason;
-import net.minecraft.entity.passive.IronGolemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -18,11 +20,11 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 
 public class HunterItem extends Item {
-    public enum Kind { CALL, GATE, DUNGEON, POTION }
+    public enum Kind { CALL, GATE, DUNGEON, POTION, WAND, BOOK, GUILD, TEMPLE }
     private final Kind kind;
 
     public HunterItem(Kind kind) {
-        super(new Item.Settings().maxCount(kind == Kind.CALL ? 1 : 16));
+        super(new Item.Settings().maxCount(kind == Kind.CALL || kind == Kind.WAND || kind == Kind.BOOK ? 1 : 16));
         this.kind = kind;
     }
 
@@ -33,14 +35,29 @@ public class HunterItem extends Item {
         BlockPos pos = user.getBlockPos();
         switch (kind) {
             case CALL -> {
-                IronGolemEntity g = EntityType.IRON_GOLEM.spawn(server, pos, SpawnReason.EVENT);
-                if (g != null) {
-                    g.setPlayerCreated(true);
-                    g.setCustomName(Text.literal("Тіньовий страж"));
-                    HunterMod.SHADOWS.add(g);
-                    user.getItemCooldownManager().set(this, 1200);
-                    user.sendMessage(Text.literal("Рівень мисливця: " + HunterMod.level((ServerPlayerEntity) user)), true);
+                int count = Skills.has(user, 2, 2) ? 3 : 1;
+                for (int i = 0; i < count; i++) HunterMod.SHADOW.spawn(server, pos.add(i - count / 2, 0, 1), SpawnReason.EVENT);
+                user.getItemCooldownManager().set(this, 1200);
+            }
+            case BOOK -> Skills.open((ServerPlayerEntity) user);
+            case WAND -> {
+                float damage = Skills.has(user, 2, 1) ? 14f : 8f;
+                for (int i = 1; i <= 16; i++) {
+                    Vec3d v = user.getEyePos().add(user.getRotationVector().multiply(i));
+                    server.spawnParticles(ParticleTypes.WITCH, v.x, v.y, v.z, 4, 0.1, 0.1, 0.1, 0);
+                    server.getEntitiesByClass(LivingEntity.class, new Box(v, v).expand(0.8),
+                            e -> e != user && !(e instanceof ShadowEntity) && !(e instanceof NpcEntity))
+                        .forEach(e -> e.damage(user.getDamageSources().magic(), damage));
                 }
+                user.getItemCooldownManager().set(this, 30);
+            }
+            case GUILD -> {
+                Structures.guild(server, pos.offset(user.getHorizontalFacing(), 8));
+                stack.decrement(1);
+            }
+            case TEMPLE -> {
+                Structures.temple(server, pos.offset(user.getHorizontalFacing(), 14));
+                stack.decrement(1);
             }
             case POTION -> {
                 user.getItemCooldownManager().remove(HunterMod.CALL);
