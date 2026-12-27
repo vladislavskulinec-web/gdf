@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "C",
+  "B"
+ ],
+ "key": {
+  "C": {
+   "item": "hunter:rift_core"
+  },
+  "B": {
+   "item": "minecraft:glass_bottle"
+  }
+ },
+ "result": {
+  "item": "hunter:mana_potion",
+  "count": 2
+ }
+}

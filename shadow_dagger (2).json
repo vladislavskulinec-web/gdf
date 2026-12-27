@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "C",
+  "C",
+  "S"
+ ],
+ "key": {
+  "C": {
+   "item": "hunter:rift_core"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "hunter:shadow_dagger",
+  "count": 1
+ }
+}
