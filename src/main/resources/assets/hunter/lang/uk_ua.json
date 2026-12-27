@@ -1,0 +1,23 @@
+{
+ "itemGroup.hunter": "Система мисливця",
+ "entity.hunter.goblin": "Тіньовий гоблін",
+ "item.hunter.goblin_spawn_egg": "Яйце виклику: Тіньовий гоблін",
+ "entity.hunter.frost": "Крижаний вояк",
+ "item.hunter.frost_spawn_egg": "Яйце виклику: Крижаний вояк",
+ "entity.hunter.sand": "Піщаний кат",
+ "item.hunter.sand_spawn_egg": "Яйце виклику: Піщаний кат",
+ "entity.hunter.knight": "Кістяний лицар",
+ "item.hunter.knight_spawn_egg": "Яйце виклику: Кістяний лицар",
+ "entity.hunter.abyss": "Звір безодні",
+ "item.hunter.abyss_spawn_egg": "Яйце виклику: Звір безодні",
+ "entity.hunter.ice_lord": "Крижаний володар",
+ "item.hunter.ice_lord_spawn_egg": "Яйце виклику: Крижаний володар",
+ "entity.hunter.ant_king": "Мурашиний король",
+ "item.hunter.ant_king_spawn_egg": "Яйце виклику: Мурашиний король",
+ "item.hunter.shadow_call": "Клич тіні",
+ "item.hunter.gate_key": "Ключ від брами",
+ "item.hunter.dungeon_key": "Ключ підземелля",
+ "item.hunter.mana_potion": "Зілля мани",
+ "item.hunter.rift_core": "Ядро розлому",
+ "item.hunter.shadow_dagger": "Кинджал тіні"
+}

@@ -1,0 +1,15 @@
+{
+ "display": {
+  "icon": {
+   "item": "hunter:rift_core"
+  },
+  "title": "Мисливець",
+  "description": "Ваш шлях почався",
+  "background": "minecraft:textures/block/obsidian.png"
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:tick"
+  }
+ }
+}

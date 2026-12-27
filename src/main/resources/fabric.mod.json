@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "hunter",
+ "version": "1.0.0",
+ "name": "Система мисливця",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "hunter.HunterMod"
+  ],
+  "client": [
+   "hunter.HunterClient"
+  ]
+ },
+ "depends": {
+  "minecraft": "1.20.1",
+  "fabric-api": "*",
+  "java": ">=17"
+ }
+}

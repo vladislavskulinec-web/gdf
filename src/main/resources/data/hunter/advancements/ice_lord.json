@@ -1,0 +1,20 @@
+{
+ "display": {
+  "icon": {
+   "item": "hunter:rift_core"
+  },
+  "title": "Крижаний володар",
+  "description": "Переможіть: Крижаний володар"
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "hunter:ice_lord"
+    }
+   }
+  }
+ },
+ "parent": "hunter:abyss"
+}

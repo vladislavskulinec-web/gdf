@@ -1,0 +1,20 @@
+{
+ "display": {
+  "icon": {
+   "item": "hunter:rift_core"
+  },
+  "title": "Крижаний вояк",
+  "description": "Переможіть: Крижаний вояк"
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "hunter:frost"
+    }
+   }
+  }
+ },
+ "parent": "hunter:goblin"
+}

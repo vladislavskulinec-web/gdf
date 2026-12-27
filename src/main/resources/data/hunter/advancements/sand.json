@@ -1,0 +1,20 @@
+{
+ "display": {
+  "icon": {
+   "item": "hunter:rift_core"
+  },
+  "title": "Піщаний кат",
+  "description": "Переможіть: Піщаний кат"
+ },
+ "criteria": {
+  "c": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "hunter:sand"
+    }
+   }
+  }
+ },
+ "parent": "hunter:frost"
+}
