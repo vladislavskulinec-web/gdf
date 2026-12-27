@@ -89,7 +89,10 @@ public class Skills {
             if (slot != 11 && slot != 13 && slot != 15) return;
             int i = (slot - 11) / 2;
             int cls = classOf(p);
-            if (cls < 0) p.addCommandTag("class" + i);
+            if (cls < 0) {
+                p.addCommandTag("class" + i);
+                p.giveItemStack(new ItemStack(new Item[]{HunterMod.ROAR, HunterMod.DASH, HunterMod.STORM}[i]));
+            }
             else if (!has(p, cls, i)) {
                 if (i > 0 && !has(p, cls, i - 1)) p.sendMessage(Text.literal("Спочатку вивчіть попередню навичку"), true);
                 else if (points(p) < 1) p.sendMessage(Text.literal("Немає очок. Кожні 5 вбитих мобів = 1 рівень"), true);

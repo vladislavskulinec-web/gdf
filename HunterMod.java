@@ -25,6 +25,7 @@ public class HunterMod implements ModInitializer {
     public record Info(String id, float scale, int cores, boolean horns, EntityType<HunterMob> type) {}
     public static final Map<String, Info> MOBS = new LinkedHashMap<>();
     static final List<Item> ITEMS = new ArrayList<>();
+    public static Item DASH, ROAR, STORM, FEAR;
     public static Item FANG, HAMMER, FROST_BLADE, WAND, BOOK, GUILD, TEMPLE;
     public static EntityType<ShadowEntity> SHADOW;
     public static EntityType<NpcEntity> MASTER, TRADER, CLERK;
@@ -60,7 +61,7 @@ public class HunterMod implements ModInitializer {
     }
 
     static void rift(ServerWorld world, BlockPos pos) {
-        String[] bosses = {"sand", "knight", "abyss", "ice_lord", "ant_king"};
+        String[] bosses = {"sand", "knight", "abyss", "ice_lord", "ant_king", "jade_warden"};
         spawn(world, bosses[world.random.nextInt(bosses.length)], pos);
     }
 
@@ -96,6 +97,13 @@ public class HunterMod implements ModInitializer {
                 .dimensions(EntityDimensions.fixed(0.6f, 1.95f)).build());
         FabricDefaultAttributeRegistry.register(SHADOW, ZombieEntity.createZombieAttributes()
             .add(EntityAttributes.GENERIC_MAX_HEALTH, 40).add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 8));
+        item("shadow_spawn_egg", new SpawnEggItem(SHADOW, 0x140c24, 0xa070ff, new Item.Settings()));
+        mob("jade_warden", 350, 13, 1.5f, 6, 0x1f8f7a, 0xf2f0d8, false);
+        DASH = item("rune_dash", new Rune(0));
+        ROAR = item("rune_roar", new Rune(1));
+        STORM = item("rune_storm", new Rune(2));
+        FEAR = item("rune_fear", new Rune(3));
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(s -> Portals.LIST.clear());
         MASTER = npc("master");
         TRADER = npc("trader");
         CLERK = npc("clerk");
@@ -110,6 +118,17 @@ public class HunterMod implements ModInitializer {
             ServerPlayerEntity p = handler.player;
             if (p.addCommandTag("hunter_book")) p.giveItemStack(new ItemStack(BOOK));
             if (p.addCommandTag("hunter_init")) {
+                // стартова локація: лише для нового гравця і один раз на світ
+                if (server.getScoreboard().getNullableObjective("hunter_start") == null) {
+                    server.getScoreboard().addObjective("hunter_start", net.minecraft.scoreboard.ScoreboardCriterion.DUMMY,
+                        Text.literal("start"), net.minecraft.scoreboard.ScoreboardCriterion.RenderType.INTEGER);
+                    ServerWorld over = server.getOverworld();
+                    over.getChunk(over.getSpawnPos());
+                    BlockPos start = over.getTopPosition(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, over.getSpawnPos());
+                    Structures.guild(over, start);
+                    p.requestTeleport(start.getX() + 0.5, start.getY(), start.getZ() - 1.5);
+                }
+                p.giveItemStack(new ItemStack(FEAR));
                 p.giveItemStack(new ItemStack(CALL));
                 p.giveItemStack(new ItemStack(GATE));
                 p.giveItemStack(new ItemStack(DUNGEON));
@@ -117,16 +136,16 @@ public class HunterMod implements ModInitializer {
         });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            Portals.tick();
+            for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList())
+                if (p.age == 60 && Skills.classOf(p) < 0) Skills.open(p);
             if (++ticks % 100 != 0) return;
             for (ServerPlayerEntity p : server.getPlayerManager().getPlayerList()) {
                 int level = level(p);
                 p.getAttributeInstance(EntityAttributes.GENERIC_MAX_HEALTH)
                     .setBaseValue(20 + Math.min(level - 1, 20) + (Skills.has(p, 0, 0) ? 4 : 0));
                 Skills.apply(p);
-                if (ticks % 6000 == 0 && !p.isSpectator()) {
-                    rift(p.getServerWorld(), p.getBlockPos().add(8, 1, 8));
-                    p.sendMessage(Text.literal("[Система] Поруч відкрився розлом!"));
-                }
+                if (ticks % 3600 == 0 && !p.isSpectator()) Portals.open(p);
             }
         });
     }
